@@ -1,0 +1,4 @@
+/* Reported ad placeholder on Novel Phoenix and Novel Fire. */
+.nf-ads {
+  display: none !important;
+}

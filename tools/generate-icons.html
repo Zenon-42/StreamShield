@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>StreamShield icon generator</title>
+<body>
+  <p>Canvas generated PNGs:</p>
+  <div id="downloads"></div>
+  <script>
+    function roundedRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, width, height, radius);
+    }
+
+    function drawIcon(size) {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(size / 128, size / 128);
+
+      const background = ctx.createLinearGradient(12, 8, 116, 120);
+      background.addColorStop(0, "#173548");
+      background.addColorStop(1, "#0b1727");
+      roundedRect(ctx, 4, 4, 120, 120, 29);
+      ctx.fillStyle = background;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(135, 231, 226, .28)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.shadowColor = "rgba(39, 226, 198, .3)";
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.moveTo(64, 18);
+      ctx.lineTo(96, 30);
+      ctx.lineTo(94, 59);
+      ctx.quadraticCurveTo(91, 82, 64, 105);
+      ctx.quadraticCurveTo(37, 82, 34, 59);
+      ctx.lineTo(32, 30);
+      ctx.closePath();
+      const shield = ctx.createLinearGradient(32, 20, 93, 101);
+      shield.addColorStop(0, "#48e0c2");
+      shield.addColorStop(1, "#179b9b");
+      ctx.fillStyle = shield;
+      ctx.fill();
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.moveTo(64, 28);
+      ctx.lineTo(86, 36);
+      ctx.lineTo(85, 58);
+      ctx.quadraticCurveTo(82, 76, 64, 92);
+      ctx.quadraticCurveTo(46, 76, 43, 58);
+      ctx.lineTo(42, 36);
+      ctx.closePath();
+      ctx.fillStyle = "#102536";
+      ctx.fill();
+
+      roundedRect(ctx, 47, 43, 34, 29, 5);
+      ctx.fillStyle = "#e5fbf5";
+      ctx.fill();
+      roundedRect(ctx, 51, 48, 26, 3, 1.5);
+      ctx.fillStyle = "#35bba9";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(53, 55, 1.4, 0, Math.PI * 2);
+      ctx.arc(58, 55, 1.4, 0, Math.PI * 2);
+      ctx.fillStyle = "#83d9ce";
+      ctx.fill();
+      roundedRect(ctx, 52, 60, 21, 2.5, 1.25);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(43, 79);
+      ctx.lineTo(84, 39);
+      ctx.strokeStyle = "#ff827d";
+      ctx.lineWidth = 8;
+      ctx.lineCap = "round";
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(45, 80);
+      ctx.lineTo(84, 42);
+      ctx.strokeStyle = "#ffd2c9";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      return canvas;
+    }
+
+    const downloads = document.getElementById("downloads");
+    for (const size of [16, 32, 48, 128]) {
+      const link = document.createElement("a");
+      link.href = drawIcon(size).toDataURL("image/png");
+      link.download = `icon-${size}.png`;
+      link.dataset.size = String(size);
+      link.textContent = `Download ${size}px icon`;
+      downloads.append(link, document.createElement("br"));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* Cosmetic rules are limited to the two supported player sites. */
+ytd-ad-slot-renderer,
+ytd-banner-promo-renderer,
+ytd-statement-banner-renderer,
+ytd-in-feed-ad-layout-renderer,
+ytd-promoted-sparkles-web-renderer,
+ytd-display-ad-renderer,
+#masthead-ad,
+#player-ads,
+.ytp-ad-overlay-container,
+.ytp-ad-message-container {
+  display: none !important;
+}
+
+/* Spotify selectors target explicit ad placements only. */
+[data-testid="ad-slot-container"],
+[data-testid="leaderboard-ad"] {
+  display: none !important;
+}

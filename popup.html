@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0c1119;
+      color: #eef5ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      width: 340px;
+      margin: 0;
+      padding: 18px;
+      background: radial-gradient(ellipse at 80% -10%, rgba(31, 191, 174, .17), transparent 48%), #0c1119;
+    }
+    .topbar { display: flex; align-items: center; gap: 11px; margin-bottom: 17px; }
+    .brand-icon { width: 40px; height: 40px; filter: drop-shadow(0 5px 12px rgba(19, 206, 185, .19)); }
+    .brand-copy { flex: 1; }
+    .eyebrow { color: #7a8a9f; font-size: 9px; font-weight: 750; letter-spacing: 1.35px; text-transform: uppercase; }
+    h1 { margin: 2px 0 0; font-size: 17px; line-height: 1.15; letter-spacing: -.25px; }
+    .status { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid rgba(56, 211, 176, .2); border-radius: 999px; background: rgba(11, 93, 77, .22); color: #7ee7c5; font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #45e0ac; box-shadow: 0 0 9px #45e0ac; animation: pulse 2s ease-in-out infinite; }
+    .status.paused { border-color: rgba(250, 190, 92, .22); background: rgba(114, 74, 22, .2); color: #ffd18b; }
+    .status.paused .status-dot { background: #ffc66d; box-shadow: 0 0 8px #ffc66d; animation: none; }
+    .hero { position: relative; overflow: hidden; padding: 16px; border: 1px solid rgba(139, 163, 190, .13); border-radius: 16px; background: linear-gradient(145deg, rgba(26, 40, 53, .96), rgba(18, 26, 38, .96)); box-shadow: 0 14px 32px rgba(0, 0, 0, .18); }
+    .hero::after { position: absolute; right: -42px; bottom: -68px; width: 150px; height: 150px; border-radius: 50%; background: rgba(30, 196, 173, .08); content: ""; filter: blur(3px); }
+    .site-label { color: #8293a8; font-size: 10px; font-weight: 650; letter-spacing: .6px; text-transform: uppercase; }
+    .domain { overflow: hidden; margin-top: 6px; color: #f0f6ff; font-size: 16px; font-weight: 680; text-overflow: ellipsis; white-space: nowrap; }
+    .site-state { display: flex; align-items: center; gap: 8px; margin-top: 13px; color: #9aabbe; font-size: 11px; }
+    .state-icon { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 7px; background: rgba(46, 205, 179, .12); color: #65ddc6; font-size: 12px; }
+    .paused-copy .state-icon { background: rgba(250, 190, 92, .12); color: #ffd18b; }
+    .divider { height: 1px; margin: 14px 0 12px; background: rgba(155, 176, 198, .1); }
+    .coverage { display: flex; justify-content: space-between; gap: 10px; color: #8394a9; font-size: 10px; }
+    .coverage strong { color: #c1cedc; font-weight: 600; }
+    .coverage-mark { color: #5bd7bc; }
+    button { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 43px; margin-top: 13px; border: 1px solid rgba(82, 231, 203, .25); border-radius: 11px; background: linear-gradient(105deg, #22b89f, #188f8d); color: #061b1a; font: inherit; font-size: 12px; font-weight: 750; cursor: pointer; box-shadow: 0 7px 19px rgba(18, 170, 150, .18); transition: transform .16s ease, filter .16s ease, box-shadow .16s ease; }
+    button:hover { transform: translateY(-1px); filter: brightness(1.08); box-shadow: 0 9px 22px rgba(18, 170, 150, .25); }
+    button:active { transform: translateY(0); }
+    button.paused { border-color: rgba(97, 217, 184, .2); background: #192d31; color: #8fe5cd; box-shadow: none; }
+    button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+    .button-icon { font-size: 15px; line-height: 1; }
+    .message { min-height: 16px; margin-top: 9px; color: #91a1b3; font-size: 10px; line-height: 1.4; text-align: center; }
+    .footer { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 2px; color: #637387; font-size: 9px; }
+    .footer-mark { color: #40cbb2; }
+    @keyframes pulse { 50% { opacity: .52; box-shadow: 0 0 3px #45e0ac; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <img class="brand-icon" src="icons/icon-48.png" alt="" />
+    <div class="brand-copy">
+      <div class="eyebrow">Quiet browsing</div>
+      <h1>StreamShield</h1>
+    </div>
+    <div id="statusPill" class="status"><span class="status-dot"></span><span id="statusText">Active</span></div>
+  </header>
+
+  <main class="hero">
+    <div class="site-label">Current website</div>
+    <div id="domainText" class="domain">Loading site...</div>
+    <div id="siteState" class="site-state">
+      <span class="state-icon" aria-hidden="true">✓</span>
+      <span id="stateText">Filtering is active on this site</span>
+    </div>
+    <div class="divider"></div>
+    <div class="coverage"><span>Network filters</span><strong><span class="coverage-mark">●</span> Across websites</strong></div>
+    <div class="coverage" style="margin-top: 8px"><span>Player helpers</span><strong>YouTube · Spotify</strong></div>
+  </main>
+
+  <button id="toggleBtn"><span class="button-icon" aria-hidden="true">Ⅱ</span><span>Pause on this site</span></button>
+  <div id="message" class="message" aria-live="polite"></div>
+  <footer class="footer"><span class="footer-mark">◆</span> You’re in control of this site</footer>
+  <script src="popup.js"></script>
+</body>
+</html>
